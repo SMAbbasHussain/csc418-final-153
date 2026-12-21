@@ -1,0 +1,20 @@
+groups:
+  - name: shopcalc_alerts
+    rules:
+      - alert: AppDown
+        expr: up{job="shopcalc-153"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "ShopCalc application (shopcalc-153) is down"
+          description: "The shopcalc-153 target on port 8153 has been down for more than 1 minute."
+
+      - alert: HighCPU
+        expr: (100 - (avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[1m])) * 100)) > 65
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU usage detected (> 65%)"
+          description: "Host CPU usage has exceeded 65% for more than 1 minute."
