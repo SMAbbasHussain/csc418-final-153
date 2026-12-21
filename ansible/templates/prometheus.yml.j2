@@ -1,0 +1,18 @@
+global:
+  scrape_interval: {{ scrape_interval }}
+  evaluation_interval: {{ scrape_interval }}
+
+rule_files:
+  - "/etc/prometheus/alerts.yml"
+
+scrape_configs:
+  - job_name: "{{ node_exporter_job }}"
+    static_configs:
+      - targets:
+          - "{{ node_exporter_target }}"
+
+  - job_name: "{{ app_job }}"
+    metrics_path: "{{ app_metrics_path }}"
+    static_configs:
+      - targets:
+          - "{{ app_target }}"
