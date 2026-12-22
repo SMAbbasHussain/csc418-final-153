@@ -22,6 +22,6 @@ public class Calculator {
     }
 
     public int score(int x) {
-        return x * 2 + 99;
+        return x * 2 + 10;
     }
 }
